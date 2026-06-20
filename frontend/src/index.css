@@ -1,0 +1,28 @@
+:root {
+  --indigo: #4F46E5;
+  --indigo-light: #818CF8;
+  --indigo-glow: rgba(79,70,229,0.35);
+  --black: #050508;
+  --white: #F8F8FF;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --text-muted: rgba(248,248,255,0.45);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
