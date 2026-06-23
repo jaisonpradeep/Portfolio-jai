@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Loader from './components/Loader';
 import CustomCursor from './components/CustomCursor';
 import ParticlesBg from './components/ParticlesBg';
@@ -9,6 +9,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import ProjectDetail from './components/ProjectDetail';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './App.css';
@@ -17,6 +18,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [loaded, setLoaded] = useState(false);
+  const [activeProject, setActiveProject] = useState(null);
+
+  useEffect(() => {
+    if (activeProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [activeProject]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -106,12 +119,16 @@ function App() {
             </svg>
           </div>
 
-          <Projects />
+          <Projects onViewProject={setActiveProject} />
           <Contact />
 
           <footer>
             <p>Designed & Built by <span style={{ color: 'var(--indigo-light)' }}>Jaison Thomas</span> — 2025</p>
           </footer>
+
+          {activeProject && (
+            <ProjectDetail project={activeProject} onBack={() => setActiveProject(null)} />
+          )}
         </>
       )}
     </>

@@ -28,6 +28,14 @@ const ProjectSchema = new mongoose.Schema({
   githubUrl: {
     type: String,
     default: '#'
+  },
+  image: {
+    type: String,
+    required: false
+  },
+  detailedDesc: {
+    type: String,
+    required: false
   }
 });
 
